@@ -1,0 +1,60 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # Web UI for MongoDB -> http://localhost:8081  (login: admin / pass)
+  mongo-express:
+    image: mongo-express:latest
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: pass
+    depends_on:
+      - mongo
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    # Qdrant ships a built-in web UI -> http://localhost:6333/dashboard
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # After it is up, pull a model once:
+    #   docker compose exec ollama ollama pull qwen2.5:7b-instruct
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6333"
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:7b-instruct
+      INGEST_PDFS: "true"
+      MAX_COMPANIES: "50"
+    depends_on:
+      - mongo
+      - qdrant
+      - ollama
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  mongo_data:
+  qdrant_data:
+  ollama_data:

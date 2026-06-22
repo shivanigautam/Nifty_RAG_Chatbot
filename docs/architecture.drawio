@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" agent="Claude" version="24.0.0">
+  <diagram id="nifty-arch-clean" name="Architecture">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="760" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Nifty 50 Agentic RAG Chatbot — Architecture" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#0C447C;" vertex="1" parent="1">
+          <mxGeometry x="180" y="10" width="400" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sources" value="NSE Data Sources&#10;Option Chain · Equities · Company PDFs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="50" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest" value="Ingestion Pipeline&#10;scrape · clean · extract / OCR · chunk · embed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="170" width="360" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo" value="MongoDB&#10;facts · metadata · ingestion logs" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="90" y="300" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="qdrant" value="Vector DB (Qdrant)&#10;embeddings + metadata" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="agent" value="Agentic RAG  (FastAPI)&#10;router · structured_query · rag_retrieval · prediction · local LLM (Ollama)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="450" width="400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Chat UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="590" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="daily" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#1F4E79;fontSize=11;fontColor=#1F4E79;" edge="1" parent="1" source="sources" target="ingest"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="structured facts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#1F4E79;fontSize=11;fontColor=#1F4E79;" edge="1" parent="1" source="ingest" target="mongo"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="embeddings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#1F4E79;fontSize=11;fontColor=#1F4E79;" edge="1" parent="1" source="ingest" target="qdrant"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="exact numbers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#2E7D32;fontSize=11;fontColor=#2E7D32;" edge="1" parent="1" source="mongo" target="agent"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="document meaning" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#2E7D32;fontSize=11;fontColor=#2E7D32;" edge="1" parent="1" source="qdrant" target="agent"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="grounded answer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2.5;strokeColor=#2E7D32;fontSize=11;fontColor=#2E7D32;" edge="1" parent="1" source="agent" target="ui"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="legend" value="Blue = daily ingestion flow      Green = live query flow" style="text;html=1;align=center;fontSize=11;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="200" y="660" width="360" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

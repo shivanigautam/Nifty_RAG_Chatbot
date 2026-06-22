@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: nifty-rag-chatbot
+Version: 1.0.0
+Summary: Open-source agentic RAG chatbot for Nifty 50 market data
+Requires-Python: >=3.11
+Requires-Dist: fastapi==0.115.6
+Requires-Dist: uvicorn[standard]==0.34.0
+Requires-Dist: pydantic==2.10.4
+Requires-Dist: pydantic-settings==2.7.0
+Requires-Dist: requests==2.32.3
+Requires-Dist: tenacity==9.0.0
+Requires-Dist: pymongo==4.10.1
+Requires-Dist: qdrant-client==1.12.1
+Requires-Dist: sentence-transformers==3.3.1
+Requires-Dist: pdfplumber==0.11.4
+Requires-Dist: pypdf==5.1.0
+Requires-Dist: pytesseract==0.3.13
+Requires-Dist: pdf2image==1.17.0
+Requires-Dist: Pillow==11.0.0

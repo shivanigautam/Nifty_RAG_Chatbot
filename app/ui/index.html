@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nifty 50 RAG Chatbot</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.3rem; }
+    #log { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; height: 60vh; overflow-y: auto; background: #fafafa; }
+    .msg { margin: .5rem 0; padding: .6rem .8rem; border-radius: 8px; white-space: pre-wrap; line-height: 1.45; }
+    .user { background: #e6f1fb; }
+    .bot { background: #eefaee; }
+    .meta { font-size: .75rem; color: #888; margin-top: .25rem; }
+    form { display: flex; gap: .5rem; margin-top: .75rem; }
+    input { flex: 1; padding: .6rem; border: 1px solid #ccc; border-radius: 8px; }
+    button { padding: .6rem 1rem; border: 0; border-radius: 8px; background: #185fa5; color: #fff; cursor: pointer; }
+    .hint { color: #888; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>Nifty 50 RAG Chatbot</h1>
+  <p class="hint">Try: "Who are the top 5 gainers today?", "What is the price of Infosys?",
+     "Summarize today's Nifty 50 movement", "Predict tomorrow's price for TCS",
+     "What did Reliance announce today?"</p>
+  <div id="log"></div>
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="Ask about Nifty 50..." />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    const log = document.getElementById("log");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+
+    function add(text, cls, meta) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement("div");
+        m.className = "meta";
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      add(q, "user");
+      input.value = "";
+      add("Thinking...", "bot");
+      const pending = log.lastChild;
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q }),
+        });
+        const data = await res.json();
+        pending.textContent = data.answer || "(no answer)";
+        const m = document.createElement("div");
+        m.className = "meta";
+        m.textContent = "tool: " + (data.tool_used || "n/a");
+        pending.appendChild(m);
+      } catch (err) {
+        pending.textContent = "Error: " + err;
+      }
+      log.scrollTop = log.scrollHeight;
+    });
+  </script>
+</body>
+</html>
